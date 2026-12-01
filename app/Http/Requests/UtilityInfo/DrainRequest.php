@@ -6,6 +6,8 @@
 namespace App\Http\Requests\UtilityInfo;
 
 use App\Http\Requests\Request;
+use App\Models\UtilityInfo\Drain;
+use Illuminate\Validation\Rule;
 
 class DrainRequest extends Request
 {
@@ -53,7 +55,7 @@ class DrainRequest extends Request
             case 'POST':
                 {
                     return [
-                        'drain_code' => 'nullable|string|unique:utility_info.drains,code',
+                        'drain_code' => ['nullable', 'string', Rule::unique(Drain::class, 'code')],
                         'road_code' => 'required|string',
                         'cover_type' => 'nullable',
                         'surface_type' => 'nullable',
