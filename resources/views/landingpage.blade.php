@@ -288,6 +288,26 @@ Description: Modern municipal portal with hero section, glassmorphic design, and
                 font-size: 0.95rem;
             }
         }
+
+        /* Active top-nav item (set by highlightActiveNav) */
+        nav a.nav-active {
+            color: #0D47A1;
+            font-weight: 600;
+            position: relative;
+        }
+
+        @media (min-width: 768px) {
+            nav .md\:flex > a.nav-active::after {
+                content: "";
+                position: absolute;
+                left: -6px;
+                right: -6px;
+                bottom: -10px;
+                height: 3px;
+                border-radius: 2px;
+                background: #0D47A1;
+            }
+        }
     </style>
 </head>
 
@@ -313,6 +333,8 @@ Description: Modern municipal portal with hero section, glassmorphic design, and
                         href="/#/feedback">{{ __('common.nav_feedback') }}</a>
                     <a class="text-sm font-medium hover:text-primary transition-colors cursor-pointer"
                         href="/#/contact">{{ __('common.nav_contact') }}</a>
+                    <a class="text-sm font-medium hover:text-primary transition-colors cursor-pointer"
+                        href="/#/resource">{{ __('common.nav_resource') }}</a>
                     <a class="text-sm font-medium hover:text-primary transition-colors cursor-pointer"
                         href="/#/">{{ __('common.nav_signin') }}</a>
 
@@ -340,6 +362,7 @@ Description: Modern municipal portal with hero section, glassmorphic design, and
                 <a class="block px-4 py-2 text-sm font-medium hover:bg-slate-100 rounded"
                     href="/#/feedback">{{ __('common.nav_feedback') }}</a>
                 <a class="block px-4 py-2 text-sm font-medium hover:bg-slate-100 rounded" href="/#/contact">{{ __('common.nav_contact') }}</a>
+                <a class="block px-4 py-2 text-sm font-medium hover:bg-slate-100 rounded" href="/#/resource">{{ __('common.nav_resource') }}</a>
                 <a class="block px-4 py-2 text-sm font-medium hover:bg-slate-100 rounded" href="/#/">{{ __('common.nav_signin') }}</a>
                 <!-- Mobile Language Selector -->
                 <div class="px-4 py-3 border-t border-slate-200 flex items-center space-x-2">
@@ -418,6 +441,9 @@ Description: Modern municipal portal with hero section, glassmorphic design, and
     <script type="text/x-template" id="feedbackPage">
         @include('landingpage-forms.feedback')
     </script>
+    <script type="text/x-template" id="resourcePage">
+        @include('landingpage-forms.resource')
+    </script>
 
     <!-- Footer -->
     <footer
@@ -444,6 +470,17 @@ Description: Modern municipal portal with hero section, glassmorphic design, and
                 mobileMenu.classList.toggle('hidden');
             }
         }
+
+        // Highlight the nav link matching the current hash route
+        function highlightActiveNav() {
+            const current = (window.location.hash || '#/').replace(/^#/, '') || '/';
+            document.querySelectorAll('nav a[href^="/#/"]').forEach(link => {
+                const target = link.getAttribute('href').replace(/^\/#/, '') || '/';
+                link.classList.toggle('nav-active', target === current);
+            });
+        }
+        window.addEventListener('hashchange', highlightActiveNav);
+        document.addEventListener('DOMContentLoaded', highlightActiveNav);
 
         function loadPublicDashboard() {
             const dashboardContent = document.getElementById('dashboard-content');
@@ -491,6 +528,9 @@ Description: Modern municipal portal with hero section, glassmorphic design, and
     };
     const Contact = {
         template: '#contactPage'
+    };
+    const Resource = {
+        template: '#resourcePage'
     };
     const About = {
         template: '#aboutPage'
@@ -1129,7 +1169,8 @@ Description: Modern municipal portal with hero section, glassmorphic design, and
             { path: '/dashboard', component: Dashboard},
             { path: '/fsm', component: FsmApplication},
             { path: '/feedback', component: Feedback},
-            { path: '/contact', component: Contact }
+            { path: '/contact', component: Contact },
+            { path: '/resource', component: Resource }
         ]
     });
 

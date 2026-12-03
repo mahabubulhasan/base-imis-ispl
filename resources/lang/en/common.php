@@ -10,6 +10,7 @@ return [
     'nav_fsm' => 'FSM Application',
     'nav_feedback' => 'Feedback',
     'nav_contact' => 'Contact',
+    'nav_resource' => 'Resource',
     'nav_signin' => 'Sign In',
 
     // Language selector

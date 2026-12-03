@@ -10,6 +10,7 @@ return [
     'nav_fsm' => 'FSM আবেদন',
     'nav_feedback' => 'ফিডব্যাক',
     'nav_contact' => 'যোগাযোগ',
+    'nav_resource' => 'রিসোর্স',
     'nav_signin' => 'লগ ইন',
 
     // Language selector
